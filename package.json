@@ -2,13 +2,13 @@
   "name": "sweety",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "server/server.js",
   "scripts": {
     "test": "node --test",
-    "start": "node server.js",
+    "start": "node server/server.js",
     "build": "vite build",
-    "seed": "node seed.js",
-    "setup": "node setup.js"
+    "seed": "node server/seed.js",
+    "setup": "node server/setup.js"
   },
   "keywords": [],
   "author": "",

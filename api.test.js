@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import request from "supertest";
 import { readFileSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
-import { appFor } from "./api.js";
+import { appFor } from "./server/api.js";
 const db = new PGlite();
 const api = request(appFor(db, crypto.randomUUID()));
 const path = "/api/readings";
@@ -18,7 +18,7 @@ async function account(name) {
 }
 let auth;
 test.before(async () => {
-  await db.exec(readFileSync("schema.sql", "utf8"));
+  await db.exec(readFileSync("server/schema.sql", "utf8"));
   auth = await account("one");
 });
 test.after(() => db.close());
