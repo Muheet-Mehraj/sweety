@@ -4,7 +4,7 @@ React glucose diary with an Express API and PostgreSQL. Choose a date to inspect
 
 ![Daily overview](daily.png)
 
-[Previous month](monthly.png) · [Mobile editor](editor.png)
+[Sign in](login.png) · [Mobile dashboard](mobile.png) · [Previous month](monthly.png) · [Mobile editor](editor.png)
 
 ## Run locally
 
@@ -34,7 +34,7 @@ Seed only a development database. Sign in with **demo@example.com** and **DemoOn
 
 Run `npm test` after npm ci. Supertest exercises Express against a temporary PGlite PostgreSQL instance with the same schema. No local database credentials are needed. Tests cover validation, month and year boundaries, editing, deletion and isolation between users.
 
-For an optional browser check on Linux with Chromium at /usr/bin/chromium, run `npm run build && node capture.js`. This uses synthetic data in memory, refreshes the screenshots and saves a fourth reading.
+For an optional browser check on Linux with Chromium at /usr/bin/chromium, run `npm run build && node capture.js`. This uses synthetic data in memory, refreshes the screenshots and checks validation, adding, editing and deleting a fourth reading.
 
 ## Notes
 
@@ -42,3 +42,12 @@ For an optional browser check on Linux with Chromium at /usr/bin/chromium, run `
 - GET /api/readings?day=YYYY-MM-DD returns the previous calendar month through the selected day inclusive, plus summaries. Each reading has equal weight. Empty summaries are null.
 - Passwords require at least eight characters and at most 72 UTF-8 bytes. Bearer tokens expire after eight hours. Sign-out clears browser session storage.
 - This is a demonstration with synthetic data. Before handling real patient information I would add patient-specific time zones, rate limiting, revocable sessions with secure cookies, and a privacy and security review.
+
+## Project structure
+
+- `client/` contains the React entry point, API helper, date formatter, styles and individual screens.
+- `server/` contains the Express application, PostgreSQL connection, schema and seed scripts.
+- `shared.js` defines slot names, UTC date helpers and report calculations.
+- `api.test.js` runs integration tests. `capture.js` exercises the built app in Chromium.
+
+The seven-day trend ends on the selected date, including when a monthly summary is active. Each dot represents the average of that day's recorded values. Missing days leave gaps.

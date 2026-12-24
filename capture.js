@@ -12,6 +12,7 @@ try {
   const p = await browser.newPage({ viewport: { width: 1280, height: 960 } });
   p.setDefaultTimeout(5000);
   await p.goto("http://127.0.0.1:" + server.address().port);
+  await p.screenshot({ path: "login.png" });
   await p.fill("[name=email]", "demo@example.com");
   await p.fill("[name=password]", "DemoOnly42");
   await p.click("text=Sign in >> visible=true >> nth=-1");
@@ -21,11 +22,27 @@ try {
   await p.click("text=Previous month");
   await p.screenshot({ path: "monthly.png", fullPage: true });
   await p.setViewportSize({ width: 390, height: 844 });
+  await p.click("text=Daily");
+  await p.screenshot({ path: "mobile.png", fullPage: true });
+  if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth))
+    throw Error("Mobile overflow");
+  await p.click("text=Add reading");
+  await p.fill("[name=value]", "39");
+  await p.click("text=Save reading");
+  await p.waitForSelector("[role=alert]");
+  await p.press("[name=value]", "Escape");
   await p.click("text=Add reading");
   await p.fill("[name=value]", "124");
   await p.screenshot({ path: "editor.png" });
   await p.click("text=Save reading");
   await p.waitForSelector("text=4 of 4");
+  await p.click('[aria-label="Edit After dinner"]');
+  await p.fill("[name=value]", "125");
+  await p.click("text=Save reading");
+  await p.waitForSelector('.log em:text-is("125")');
+  await p.click('[aria-label="Delete After dinner"]');
+  await p.getByRole("button", { name: "Delete reading", exact: true }).click();
+  await p.waitForSelector("text=3 of 4");
 } finally {
   await browser.close();
   server.close();
