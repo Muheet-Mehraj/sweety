@@ -1,81 +1,104 @@
 * {
   box-sizing: border-box;
 }
+:root {
+  --purple: #5945d6;
+  --ink: #20203f;
+  --line: #e6e6f1;
+  --muted: #676982;
+}
 body {
   margin: 0;
-  background: #f4f8f8;
-  color: #163340;
+  color: var(--ink);
+  background: #f6f7fc;
   font:
-    15px Arial,
+    15px system-ui,
     sans-serif;
 }
-header,
-article,
-form,
-input,
-select {
+header {
   background: white;
-  border: 1px solid #dee9e8;
+  border-bottom: 1px solid var(--line);
 }
 main,
 nav {
-  width: min(94%, 1000px);
+  width: min(92%, 1160px);
   margin: auto;
 }
 nav,
 section,
 strong,
 button,
-i {
+i,
+.avatar,
+nav span {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 }
 nav {
-  height: 76px;
+  height: 78px;
 }
 strong {
-  font-size: 26px;
+  font-size: 27px;
   letter-spacing: -1px;
-  gap: 4px;
+  gap: 3px;
 }
 span {
   margin-left: auto;
+}
+nav span {
+  max-width: 45%;
+  overflow: hidden;
+  font-weight: 600;
+  padding-right: 20px;
+  border-right: 1px solid var(--line);
+}
+.avatar {
+  background: #edeaff;
+  color: var(--purple);
+  border-radius: 50%;
+  justify-content: center;
+  height: 36px;
+  min-width: 36px;
 }
 button,
 input,
 select {
   font: inherit;
-  padding: 13px 18px;
-  border-radius: 11px;
+  padding: 12px 16px;
+  border-radius: 12px;
   color: inherit;
+  border: 1px solid var(--line);
+  background: white;
 }
 button {
-  background: #077964;
+  background: var(--purple);
   color: white;
-  font-weight: bold;
+  font-weight: 600;
   cursor: pointer;
   border: none;
   justify-content: center;
+  font-size: 14px;
 }
 button:hover {
-  filter: brightness(0.9);
+  filter: brightness(0.93);
 }
 button:disabled {
-  opacity: 0.36;
+  opacity: 0.35;
   cursor: default;
 }
 button svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
 }
 .plain {
   background: transparent;
-  color: #55717a;
+  color: var(--muted);
   padding: 10px;
 }
 .plain:hover {
-  background: #edf4f4;
+  background: #f1efff;
+  color: var(--purple);
 }
 section {
   justify-content: space-between;
@@ -83,109 +106,144 @@ section {
 main {
   padding: 36px 0;
 }
-small {
-  font-weight: bold;
-  letter-spacing: 2px;
-  color: #077964;
+h1,
+h2,
+p {
+  margin: 0;
 }
 h1 {
-  font-size: 36px;
-  letter-spacing: -1px;
-  margin: 7px 0 0;
+  font-size: 34px;
+  letter-spacing: -1.4px;
 }
 h2 {
-  margin: 0;
-  letter-spacing: -0.5px;
-}
-p,
-.grid,
-span {
-  color: #577079;
+  font-size: 21px;
+  letter-spacing: -0.65px;
 }
 p {
-  margin: 8px 0 0;
+  color: var(--muted);
+  margin-top: 6px;
+  font-size: 14px;
 }
 article,
 form {
-  padding: 24px;
-  border-radius: 21px;
-  box-shadow: 0 6px 18px #193a4706;
-  margin: 20px 0 30px;
+  padding: 26px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 5px 16px #27214c04;
+}
+.summary {
+  margin: 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
 }
 .tabs {
-  justify-content: flex-start;
-  gap: 4px;
+  background: #f4f4fa;
+  padding: 4px;
+  border-radius: 13px;
+  gap: 0;
 }
 .tabs button {
-  color: #587078;
-  background: white;
+  color: var(--muted);
+  background: transparent;
+  padding: 10px 17px;
 }
 .tabs [aria-pressed="true"] {
-  background: #163340;
-  color: white;
-}
-article p {
-  margin: 18px 0;
+  color: var(--purple);
+  background: white;
+  box-shadow: 0 2px 5px #18133917;
+  border-radius: 10px;
 }
 .grid {
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+  gap: 16px;
 }
 .grid div {
   padding: 21px;
-  background: #f3f7f8;
-  border-radius: 16px;
+  background: #eeebff;
+  color: #5445a6;
+  border-radius: 17px;
 }
 .grid div:first-child {
-  background: #d5f6ec;
+  color: white;
+  background:
+    radial-gradient(
+      circle at 106% 140%,
+      transparent 42%,
+      #ffffff13 42% 52%,
+      transparent 52% 58%,
+      #ffffff12 58% 67%,
+      transparent 67%
+    ),
+    linear-gradient(120deg, #5441cd, #8470fb);
+}
+.grid div:nth-child(2) {
+  background: #fff0e6;
+  color: #984721;
+}
+.grid div:nth-child(3) {
+  background: #ddf6f1;
+  color: #17695e;
 }
 .grid section {
   justify-content: start;
   text-transform: capitalize;
-  font-weight: bold;
+  font-weight: 600;
 }
-.grid svg,
-i {
-  color: #08866e;
-}
-.grid div:nth-child(2) svg {
-  color: #d96a46;
-}
-.grid div:nth-child(3) svg {
-  color: #457acc;
-}
-b,
-em {
-  color: #163340;
-  font-size: 34px;
+.grid b {
+  font-size: 37px;
+  letter-spacing: -1px;
   display: inline-block;
-  margin-top: 16px;
+  margin: 12px 4px 0 0;
 }
-em {
-  font: bold 19px Arial;
-  margin: 0;
+.columns {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 22px;
+}
+.trend svg {
+  width: 100%;
+  margin-top: 34px;
+  fill: var(--muted);
+  font-size: 14px;
+}
+.number {
+  font-weight: 600;
+  fill: var(--ink);
 }
 .log {
-  padding: 0 22px;
+  margin-top: 15px;
 }
 .log section {
   padding: 14px 0;
-  font-weight: bold;
+  font-weight: 600;
+}
+.log section:last-child {
+  padding-bottom: 0;
 }
 .log section + section {
-  border-top: 1px solid #e7efef;
+  border-top: 1px solid var(--line);
 }
 .log span {
-  font-weight: normal;
-  margin-right: 24px;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 13px;
+}
+em {
+  font: bold 18px system-ui;
+  color: var(--ink);
 }
 i {
-  padding: 9px;
+  padding: 10px;
   background: #fff2d9;
   color: #bf7519;
-  border-radius: 12px;
-  margin-right: 6px;
+  border-radius: 13px;
+  margin-right: 4px;
 }
 .log section:nth-child(2) i {
   background: #fbe6df;
@@ -199,22 +257,44 @@ i {
   background: #edeafb;
   color: #7161b3;
 }
-.center,
-.overlay {
-  display: grid;
-  place-items: center;
+.center {
   min-height: 100dvh;
-  background: radial-gradient(ellipse at top left, #c8f4ea, transparent 65%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8%;
+  width: 100%;
+  background:
+    radial-gradient(circle at 5% 90%, #bcece3, transparent 44%),
+    linear-gradient(140deg, #d9d4ff, #f7f6ff);
 }
-.overlay {
-  position: fixed;
-  inset: 0;
-  background: #12323d66;
-  overflow: auto;
+aside {
+  max-width: 410px;
+}
+aside h1 {
+  font-size: 58px;
+  letter-spacing: -3px;
+  line-height: 1.08;
+}
+aside p {
+  font-size: 19px;
+  line-height: 1.55;
+  margin-top: 22px;
+}
+dialog {
+  padding: 0;
+  border: none;
+  border-radius: 22px;
+  background: transparent;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #19183470;
+  backdrop-filter: blur(5px);
 }
 form {
-  width: min(94vw, 410px);
-  padding: 32px;
+  width: min(90vw, 425px);
+  padding: 34px;
 }
 form strong {
   margin-bottom: 32px;
@@ -222,6 +302,7 @@ form strong {
 label {
   display: block;
   margin-top: 22px;
+  font-weight: 500;
 }
 label input,
 select,
@@ -231,49 +312,100 @@ form > button {
   margin-top: 9px;
 }
 form > button {
-  margin-top: 20px;
+  margin-top: 22px;
 }
 [role="alert"] {
   color: #b33325;
 }
-@media (max-width: 700px) {
+@media (max-width: 1050px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .journal {
+    grid-row: 1;
+  }
   .grid {
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
   }
-  .grid div,
-  article,
-  .tabs button,
-  button,
-  input {
-    padding: 10px;
+  aside {
+    display: none;
   }
+}
+@media (max-width: 650px) {
   body {
     font-size: 13px;
   }
-  .log {
-    padding: 0 8px;
+  main {
+    padding: 20px 0;
+  }
+  h1 {
+    font-size: 23px;
+    letter-spacing: -1px;
+  }
+  h2 {
+    font-size: 17px;
+  }
+  nav {
+    height: 64px;
+  }
+  nav span {
+    font-size: 0;
+    padding: 0;
+    border: none;
+  }
+  strong {
+    font-size: 22px;
+  }
+  .summary {
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .grid {
+    gap: 9px;
+  }
+  .grid b {
+    font-size: 26px;
+  }
+  article,
+  .grid div {
+    padding: 14px;
+  }
+  .tabs {
+    width: 100%;
+  }
+  .tabs button {
+    padding: 9px 4px;
+    flex: 1 0 auto;
+    font-size: 12px;
+  }
+  button,
+  input {
+    font-size: 12px;
+    padding: 10px;
+  }
+  p {
+    font-size: 12px;
   }
   .log section {
-    gap: 2px;
-  }
-  .log span {
-    margin-right: 2px;
+    gap: 3px;
   }
   .plain {
+    padding: 6px;
+  }
+  i {
     padding: 7px;
   }
   i svg {
-    width: 17px;
+    width: 18px;
   }
-  b {
-    font-size: 26px;
+  .log span {
+    font-size: 11px;
   }
-  h1 {
-    font-size: 28px;
+  em {
+    font-size: 15px;
   }
-  nav span {
-    max-width: 25%;
-    overflow: hidden;
+  .trend svg {
+    font-size: 17px;
+    margin-top: 16px;
   }
 }
