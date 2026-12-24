@@ -5,7 +5,17 @@ import { schema } from "../server/database/schema.js";
 import { PGlite } from "@electric-sql/pglite";
 import { appFor } from "../server/api.js";
 const db = new PGlite();
-const api = request(appFor(db, crypto.randomUUID()));
+const cache = new Map();
+const api = request(
+  appFor(db, crypto.randomUUID(), {
+    async get(k) {
+      return cache.get(k);
+    },
+    async set(k, v) {
+      cache.set(k, v);
+    },
+  }),
+);
 const path = "/api/readings";
 const day = "2024-01-15";
 const report = path + "?day=" + day;
@@ -93,4 +103,48 @@ test("blocks anonymous requests and isolates accounts", async () => {
     .delete(path + "/" + id)
     .set(other)
     .expect(404);
+});
+test("pagination has stable boundaries and validates limits", async () => {
+  const page = (n) => api.get(path + "?page=" + n + "&limit=1").set(auth);
+  const a = await page(1).expect(200),
+    b = await page(2).expect(200);
+  assert.equal(a.body.hasNext, true);
+  assert.notEqual(a.body.rows[0].id, b.body.rows[0].id);
+  await page(0).expect(400);
+  await api
+    .get(path + "?limit=101")
+    .set(auth)
+    .expect(400);
+});
+test("doctor can only read assigned reports, even on cache hits", async () => {
+  const doctor = await account("clinician");
+  await db.exec(
+    "UPDATE users SET role='doctor' WHERE email='clinician@example.com'; INSERT INTO assignments SELECT d.id,p.id FROM users d,users p WHERE d.role='doctor' AND p.email='one@example.com'",
+  );
+  const id = (await db.query("SELECT patient FROM assignments")).rows[0]
+    .patient;
+  const url = report + "&patient=" + id;
+  await api.get(url).set(doctor).expect(200);
+  await api.get(url).set(auth).expect(403);
+  await api.post(path).set(doctor).send(reading).expect(403);
+  await db.exec("DELETE FROM assignments");
+  await api.get(url).set(doctor).expect(403);
+});
+test("writes invalidate cached summaries", async () => {
+  const date = "2020-03-04";
+  const count = async () =>
+    (
+      await api
+        .get(path + "?day=" + date)
+        .set(auth)
+        .expect(200)
+    ).body.rows.length;
+  assert.equal(await count(), 0);
+  const r = await add({ day: date });
+  assert.equal(await count(), 1);
+  await api
+    .delete(path + "/" + r.body.id)
+    .set(auth)
+    .expect(200);
+  assert.equal(await count(), 0);
 });

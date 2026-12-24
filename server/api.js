@@ -4,7 +4,7 @@ import jwt from "jsonwebtoken";
 import { slots, today, validDay } from "../shared/readings.js";
 import { reports } from "./reports.js";
 
-export function appFor(db, secret) {
+export function appFor(db, secret, cache) {
   if (!secret) throw Error("Set JWT_SECRET");
   const app = express();
   app.use(express.json());
@@ -47,6 +47,16 @@ export function appFor(db, secret) {
     }
     res.json({
       name: user.name,
+      role: user.role || "patient",
+      patients:
+        user.role === "doctor"
+          ? (
+              await db.query(
+                "SELECT id,name FROM users JOIN assignments ON patient=id WHERE doctor=$1 AND role='patient' ORDER BY name,id",
+                [user.id],
+              )
+            ).rows
+          : [],
       token: jwt.sign({ id: user.id }, secret, { expiresIn: "8h" }),
     });
   });
@@ -61,16 +71,65 @@ export function appFor(db, secret) {
     }
     next();
   });
+  app.use("/api/readings", async (req, res, next) => {
+    const viewer = (
+      await db.query("SELECT role,revision FROM users WHERE id=$1", [req.owner])
+    ).rows[0];
+    if (!viewer) return res.fail("Sign in again.", 401);
+    req.revision = viewer.revision;
+    if (viewer.role === "doctor") {
+      if (req.method !== "GET") return res.fail("Reports are read-only.", 403);
+      const patient = Number(req.query.patient);
+      if (!Number.isSafeInteger(patient))
+        return res.fail("Choose an assigned patient.", 403);
+      const assigned = (
+        await db.query(
+          "SELECT revision FROM assignments JOIN users ON patient=id WHERE doctor=$1 AND patient=$2 AND role='patient'",
+          [req.owner, patient],
+        )
+      ).rows[0];
+      if (!assigned) return res.fail("Patient not assigned.", 403);
+      req.owner = patient;
+      req.revision = assigned.revision;
+    } else if (req.query.patient !== undefined)
+      return res.fail("Patient access denied.", 403);
+    next();
+  });
   app.get("/api/readings", async (req, res) => {
     const { day } = req.query;
+    if (day === undefined) {
+      const { page = "1", limit = "20" } = req.query;
+      if (
+        ![page, limit].every(
+          (x) => typeof x === "string" && /^[1-9]\d{0,7}$/.test(x),
+        ) ||
+        Number(limit) > 100
+      )
+        return res.fail("Choose a positive page and a limit from 1 to 100.");
+      const { rows } = await db.query(
+        "SELECT id,day::text AS day,slot,value FROM readings WHERE owner=$1 ORDER BY readings.day DESC,slot DESC LIMIT $2 OFFSET $3",
+        [req.owner, Number(limit) + 1, (page - 1) * limit],
+      );
+      return res.json({
+        rows: rows.slice(0, limit),
+        page: Number(page),
+        limit: Number(limit),
+        hasNext: rows.length > limit,
+      });
+    }
     if (!validDay(day) || day > today())
       return res.fail("Choose a valid date through today.");
+    const key = ["report", req.owner, req.revision, day].join(":");
+    const hit = await cache?.get(key).catch(() => null);
+    if (hit) return res.json(JSON.parse(hit));
     const { rows } = await db.query(
       `SELECT id,day::text AS day,slot,value FROM readings
 WHERE owner=$1 AND day BETWEEN date_trunc('month',$2::date::timestamp)-interval '1 month' AND $2::date ORDER BY readings.day,slot`,
       [req.owner, day],
     );
-    res.json({ rows, reports: reports(rows, day) });
+    const result = { rows, reports: reports(rows, day) };
+    await cache?.set(key, JSON.stringify(result), "EX", 300).catch(() => {});
+    res.json(result);
   });
   async function save(req, res) {
     const { day, slot, value } = req.body || {};
