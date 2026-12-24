@@ -11,6 +11,6 @@ RUN npm run build && npm prune --omit=dev && \
 
 FROM node:24-slim
 WORKDIR /app
-COPY --from=build /release/ ./
+COPY --chown=node:node --from=build /release/ ./
 USER node
 CMD ["npm","start"]
