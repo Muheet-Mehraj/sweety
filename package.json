@@ -8,7 +8,8 @@
     "start": "node server/server.js",
     "build": "vite build",
     "seed": "node server/seed.js",
-    "setup": "node server/setup.js"
+    "setup": "node server/setup.js",
+    "screenshots": "node scripts/capture.js"
   },
   "keywords": [],
   "author": "",

@@ -2,9 +2,9 @@
 
 React glucose diary with an Express API and PostgreSQL. Choose a date to inspect four meal slots. Switch tabs to compare daily, month-to-date and previous-month statistics. The log below always shows the selected day.
 
-![Daily overview](daily.png)
+![Daily overview](docs/screenshots/daily.png)
 
-[Sign in](login.png) · [Mobile dashboard](mobile.png) · [Previous month](monthly.png) · [Mobile editor](editor.png)
+[Sign in](docs/screenshots/login.png) · [Mobile dashboard](docs/screenshots/mobile.png) · [Previous month](docs/screenshots/monthly.png) · [Mobile editor](docs/screenshots/editor.png)
 
 ## Run locally
 
@@ -34,7 +34,7 @@ Seed only a development database. Sign in with **demo@example.com** and **DemoOn
 
 Run `npm test` after npm ci. Supertest exercises Express against a temporary PGlite PostgreSQL instance with the same schema. No local database credentials are needed. Tests cover validation, month and year boundaries, editing, deletion and isolation between users.
 
-For an optional browser check on Linux with Chromium at /usr/bin/chromium, run `npm run build && node capture.js`. This uses synthetic data in memory, refreshes the screenshots and checks validation, adding, editing and deleting a fourth reading.
+For an optional browser check on Linux with Chromium at /usr/bin/chromium, run `npm run build && npm run screenshots`. This uses synthetic data in memory, refreshes the screenshots and checks validation, adding, editing and deleting a fourth reading.
 
 ## Notes
 
@@ -48,6 +48,6 @@ For an optional browser check on Linux with Chromium at /usr/bin/chromium, run `
 - `client/` contains the React entry point, API helper, date formatter, styles and individual screens.
 - `server/` contains the Express application, PostgreSQL connection, schema and seed scripts.
 - `shared.js` defines slot names, UTC date helpers and report calculations.
-- `api.test.js` runs integration tests. `capture.js` exercises the built app in Chromium.
+- `tests/api.test.js` runs integration tests. `scripts/capture.js` exercises the built app in Chromium.
 
 The seven-day trend ends on the selected date, including when a monthly summary is active. Each dot represents the average of that day's recorded values. Missing days leave gaps.
