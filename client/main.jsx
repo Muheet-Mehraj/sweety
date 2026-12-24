@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 
 import { Droplet, LogOut } from "lucide-react";
-import { today } from "../shared";
+import { today } from "../shared/readings.js";
 import { Auth } from "./Auth";
 import { Summary } from "./Summary";
 import { ReadingLog } from "./ReadingLog";

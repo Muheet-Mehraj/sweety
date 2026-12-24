@@ -1,6 +1,6 @@
 import React from "react";
 import { Sunrise, Coffee, Sun, Moon, Plus, Trash2, Pencil } from "lucide-react";
-import { slots } from "../shared";
+import { slots } from "../shared/readings.js";
 import { pretty } from "./dates";
 export function ReadingLog({ rows, day, edit }) {
   return (

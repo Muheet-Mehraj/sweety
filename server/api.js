@@ -1,7 +1,8 @@
 import express from "express";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { slots, today, validDay, reports } from "../shared.js";
+import { slots, today, validDay } from "../shared/readings.js";
+import { reports } from "./reports.js";
 
 export function appFor(db, secret) {
   if (!secret) throw Error("Set JWT_SECRET");

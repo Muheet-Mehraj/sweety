@@ -1,10 +1,10 @@
 import { chromium } from "playwright";
 import { PGlite } from "@electric-sql/pglite";
-import { readFileSync } from "node:fs";
+import { schema } from "../server/database/schema.js";
 import { appFor } from "../server/api.js";
-import { seed } from "../server/demo.js";
+import { seed } from "../server/database/demo.js";
 const db = new PGlite();
-await db.exec(readFileSync("server/schema.sql", "utf8"));
+await db.exec(schema);
 await seed(db);
 const server = appFor(db, crypto.randomUUID()).listen(0, "127.0.0.1");
 const browser = await chromium.launch({ executablePath: "/usr/bin/chromium" });
