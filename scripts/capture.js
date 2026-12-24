@@ -43,6 +43,18 @@ try {
   await p.click('[aria-label="Delete After dinner"]');
   await p.getByRole("button", { name: "Delete reading", exact: true }).click();
   await p.waitForSelector("text=3 of 4");
+  await p.click("text=Sign out");
+  await p.setViewportSize({ width: 1280, height: 960 });
+  await p.fill("[name=email]", "doctor@example.com");
+  await p.fill("[name=password]", "DemoOnly42");
+  await p.getByRole("button", { name: "Sign in", exact: true }).click();
+  await p.waitForSelector(".grid");
+  await p.selectOption('[aria-label="Chart range"]', "previous");
+  await p.getByRole("button", { name: "Previous month" }).click();
+  await p.waitForSelector(".trend circle");
+  if (await p.locator(".journal button").count())
+    throw Error("Doctor can edit");
+  await p.screenshot({ path: "docs/screenshots/doctor.png", fullPage: true });
 } finally {
   await browser.close();
   server.close();

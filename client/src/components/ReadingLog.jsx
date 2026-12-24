@@ -12,17 +12,21 @@ export function ReadingLog({ rows, day, edit }) {
             {pretty(day)} · {rows.length} of 4 recorded
           </p>
         </div>
-        <button
-          disabled={rows.length === 4}
-          onClick={() => {
-            edit({
-              day,
-              slot: slots.findIndex((_, i) => !rows.some((r) => r.slot === i)),
-            });
-          }}
-        >
-          <Plus /> Add reading
-        </button>
+        {edit && (
+          <button
+            disabled={rows.length === 4}
+            onClick={() => {
+              edit({
+                day,
+                slot: slots.findIndex(
+                  (_, i) => !rows.some((r) => r.slot === i),
+                ),
+              });
+            }}
+          >
+            <Plus /> Add reading
+          </button>
+        )}
       </section>
       <div className="log">
         {slots.map((slot, i) => {
@@ -43,21 +47,25 @@ export function ReadingLog({ rows, day, edit }) {
                   "—"
                 )}
               </span>
-              <button
-                className="plain"
-                aria-label={(r ? "Edit " : "Add ") + slot}
-                onClick={() => edit(r || { slot: i, day })}
-              >
-                {r ? <Pencil /> : <Plus />}
-              </button>
-              <button
-                disabled={!r}
-                className="plain"
-                aria-label={"Delete " + slot}
-                onClick={() => edit({ ...r, remove: true })}
-              >
-                <Trash2 />
-              </button>
+              {edit && (
+                <button
+                  className="plain"
+                  aria-label={(r ? "Edit " : "Add ") + slot}
+                  onClick={() => edit(r || { slot: i, day })}
+                >
+                  {r ? <Pencil /> : <Plus />}
+                </button>
+              )}
+              {edit && (
+                <button
+                  disabled={!r}
+                  className="plain"
+                  aria-label={"Delete " + slot}
+                  onClick={() => edit({ ...r, remove: true })}
+                >
+                  <Trash2 />
+                </button>
+              )}
             </section>
           );
         })}

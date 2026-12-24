@@ -19,9 +19,13 @@ function App() {
     [data, set] = useState(null);
   const [form, edit] = useState(null),
     [revision, reload] = useState(0);
+  const [selected, choose] = useState(null);
+  const doctor = user?.role === "doctor";
+  const patient = selected ?? user?.patients?.[0]?.id;
   function logout() {
     sessionStorage.removeItem("user");
     login(null);
+    choose(null);
     set(null);
     edit(null);
     fail("");
@@ -31,8 +35,8 @@ function App() {
   const api = (...args) => request(user, logout, ...args);
   useEffect(() => {
     let active = true;
-    if (user)
-      api("readings?day=" + day)
+    if (user && (!doctor || patient))
+      api("readings?day=" + day + (doctor ? "&patient=" + patient : ""))
         .then((d) => {
           if (active) set(d);
         })
@@ -42,7 +46,7 @@ function App() {
     return () => {
       active = false;
     };
-  }, [user, day, revision]);
+  }, [user, day, revision, patient]);
   async function submit(e) {
     e.preventDefault();
     const fields = Object.fromEntries(new FormData(e.target));
@@ -118,11 +122,34 @@ function App() {
         </section>
         {!form && alert}
 
-        <Summary data={data} day={day} />
+        {doctor && (
+          <label>
+            Assigned patient · Read only
+            <select
+              value={patient ?? ""}
+              onChange={(e) => {
+                set(null);
+                fail("");
+                choose(Number(e.target.value));
+              }}
+            >
+              {user.patients.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name} · #{p.id}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        {doctor && !patient ? (
+          <p>No assigned patients yet.</p>
+        ) : (
+          <Summary data={data} day={day} />
+        )}
         {data && (
           <div className="columns">
             <Trend day={day} rows={data.rows} />
-            <ReadingLog {...{ rows, day, edit }} />
+            <ReadingLog rows={rows} day={day} edit={doctor ? null : edit} />
           </div>
         )}
       </main>
