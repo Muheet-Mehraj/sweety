@@ -2,13 +2,13 @@ import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 
 import { Droplet, LogOut } from "lucide-react";
-import { today } from "../shared/readings.js";
-import { Auth } from "./Auth";
-import { Summary } from "./Summary";
-import { ReadingLog } from "./ReadingLog";
-import { ReadingDialog } from "./ReadingDialog";
-import { Trend } from "./Trend";
-import { request } from "./api";
+import { today } from "../../shared/readings.js";
+import { Auth } from "./components/Auth";
+import { Summary } from "./components/Summary";
+import { ReadingLog } from "./components/ReadingLog";
+import { ReadingDialog } from "./components/ReadingDialog";
+import { Trend } from "./components/Trend";
+import { request } from "./lib/api.js";
 import "./style.css";
 
 function App() {

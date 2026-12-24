@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from "react";
-import { slots } from "../shared/readings.js";
-import { pretty } from "./dates";
+import { slots } from "../../../shared/readings.js";
+import { pretty } from "../lib/dates.js";
 import { X } from "lucide-react";
 export function ReadingDialog({ form, submit, alert, close }) {
   const ref = useRef(null);

@@ -5,7 +5,7 @@ import {
   ArrowDownRight,
   ListChecks,
 } from "lucide-react";
-import { pretty } from "./dates";
+import { pretty } from "../lib/dates.js";
 export function Summary({ data, day }) {
   const [period, tab] = useState("daily");
   const stats = data?.reports[period];

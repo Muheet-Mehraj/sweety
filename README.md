@@ -45,9 +45,25 @@ For an optional browser check on Linux with Chromium at /usr/bin/chromium, run `
 
 ## Project structure
 
-- `client/` contains the React entry point, API helper, date formatter, styles and individual screens.
-- `server/` contains the Express application, PostgreSQL connection, schema and seed scripts.
-- `shared/readings.js` defines slot names and UTC date helpers. Report calculations live in `server/reports.js`.
-- `tests/api.test.js` runs integration tests. `scripts/capture.js` exercises the built app in Chromium.
+Run npm commands from the repository root. Vite builds the frontend into `client/dist/`, which Express serves alongside the API.
+
+```text
+client/
+  index.html
+  src/
+    components/     React screens, chart and reading editor
+    lib/            HTTP requests and date formatting
+    main.jsx        App state and rendering
+    style.css       Shared styles
+server/
+  database/         PostgreSQL connection, schema, setup and demo seed
+  api.js            Express routes and authentication
+  reports.js        Report calculations
+  server.js         Server startup
+shared/             Reading slots and UTC date helpers
+tests/              API integration tests
+scripts/            Chromium workflow and screenshot capture
+docs/screenshots/   Images linked from this README
+```
 
 The seven-day trend ends on the selected date, including when a monthly summary is active. Each dot represents the average of that day's recorded values. Missing days leave gaps.

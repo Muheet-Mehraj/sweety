@@ -1,5 +1,5 @@
 import React from "react";
-import { pretty } from "./dates";
+import { pretty } from "../lib/dates.js";
 
 export function week(rows, day) {
   return Array.from({ length: 7 }, (_, i) => {

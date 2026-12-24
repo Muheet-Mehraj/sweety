@@ -121,7 +121,7 @@ WHERE owner=$1 AND day BETWEEN date_trunc('month',$2::date::timestamp)-interval 
     if (!result.rows.length) return res.fail("Reading not found.", 404);
     res.json({ ok: true });
   });
-  app.use(express.static("dist"));
+  app.use(express.static("client/dist"));
   app.use((err, req, res, next) =>
     res
       .status(err.status || 500)

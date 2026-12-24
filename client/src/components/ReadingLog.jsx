@@ -1,7 +1,7 @@
 import React from "react";
 import { Sunrise, Coffee, Sun, Moon, Plus, Trash2, Pencil } from "lucide-react";
-import { slots } from "../shared/readings.js";
-import { pretty } from "./dates";
+import { slots } from "../../../shared/readings.js";
+import { pretty } from "../lib/dates.js";
 export function ReadingLog({ rows, day, edit }) {
   return (
     <article className="journal">
